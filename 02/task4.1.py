@@ -5,7 +5,7 @@ def cal_pi_deci(repetition: int, deci: int) -> float:
         if posi: result+=1/i
         else: result-=1/i
         posi=not posi
-
+        
     return round(result*4, deci)
 
 print(cal_pi_deci(10000, 6))
