@@ -1,26 +1,26 @@
 import json
 
 string = """
-I live in a busy city full of lights and noise.
-Every morning, I wake up to the sound of traffic outside my window.
-The streets are always crowded with people hurrying to work.
-I like to walk to the nearby park to enjoy some quiet.
-Skyscrapers rise high above the streets, reflecting the sunlight.
-The smell of coffee from nearby cafes is everywhere.
-Sometimes I take the subway to explore different neighborhoods.
-Each area has its own unique shops and restaurants.
-Street musicians play music on corners, creating a lively atmosphere.
-I enjoy watching the sunset from the top of a tall building.
-At night, the city lights sparkle like stars on the ground.
-Restaurants are full of people sharing meals and conversations.
-I often meet friends at a small coffee shop in the city center.
-We talk about our day and plan for the weekend.
-Sometimes, it is hard to find quiet in the city.
-But the city also offers endless opportunities and excitement.
-I love discovering new streets and hidden places.
-The energy of the city is inspiring and motivating.
-Even after a long day, I feel alive and connected.
-City life can be exhausting, but it is always full of surprises.
+Hoy me desperté temprano porque el sol brillaba en el cielo.
+Desayuné rápido: pan con mantequilla y un vaso de leche.
+Salí de casa y caminé hacia el río cercano.
+El canto de los pájaros llenaba el aire fresco de la mañana.
+Vi flores de muchos colores a lo largo del camino.
+Los prados estaban verdes y tranquilos bajo el sol.
+Unas vacas pastaban lentamente en el campo.
+Encontré un árbol viejo y me senté a descansar bajo su sombra.
+La brisa movía suavemente las hojas y refrescaba mi rostro.
+Un perro pasó corriendo y ladró amigablemente.
+Saqué algunas fotos de la hermosa naturaleza.
+Más tarde hice un pequeño picnic junto al río.
+El agua brillaba con reflejos del sol de la tarde.
+Niños jugaban y reían en la orilla del río.
+Leí un libro mientras escuchaba el sonido del agua.
+Al mediodía regresé a casa con una sensación de paz.
+El aire puro me hizo sentir renovado y alegre.
+Por la tarde cociné una comida sencilla y deliciosa.
+Al anochecer, observé las estrellas desde mi ventana.
+Fue un día tranquilo y maravilloso que recordaré siempre.
 """
 
 class Language_detector:
@@ -86,7 +86,6 @@ class Language_detector:
     def task_detector(self, text: str) -> tuple:
         counter = self.counter_letter_in_text(text=text)
         accurancy = self.accunrancy_letter(count_letters=counter)
-        print(accurancy)
         proba = self.detect_proba_language(accurancy=accurancy)
         country = self.find_the_dominant(language_poba=proba)
         return country, proba

@@ -49,8 +49,6 @@ def brute_force(length: int, text: str):
                 key[pos] += 1
                 break
             key[pos] = 0
-        else:
-            return  
         
         key_gen = ""
         for num_letter in key:
