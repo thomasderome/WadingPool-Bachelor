@@ -1,0 +1,7 @@
+Enter you'r word 
+the programm ask the letter and verif is in word
+if contain the letter: add the new letter in case
+else add + 1 handman
+
+if the word is find: good job
+else handman is died
