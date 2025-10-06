@@ -1,0 +1,20 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[[package]]
+name = "10"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "english-words" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "english-words", specifier = "==1.0.2" }]
+
+[[package]]
+name = "english-words"
+version = "1.0.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/16/62fb6b7aba040b6e5af2897a79b8ac2b19a2a3c893d5dcfce18c251194fd/english-words-1.0.2.tar.gz", hash = "sha256:efadb2bfee821fa1f3cb62daa0f4faa9a1bcaea2d5669da2eb75f43d8e3c3f2f", size = 352086, upload-time = "2018-08-15T04:07:43.167Z" }
