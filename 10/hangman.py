@@ -1,6 +1,7 @@
 from english_words import english_words_set
 from random import choice
-from time import time
+from time import time, sleep
+from os import system, name
 
 class Hangman:
     def __init__(self, max_penality: int, max_time: int):
@@ -29,9 +30,9 @@ class Hangman:
 
         while self.played:
             self.get_word_and_analyse()
-
+            self.clear()
             # Check for loss: too many penalties or time expired
-            if self.penalty_counter >= self.max_penality or time()-self.start_time < self.max_time:
+            if self.penalty_counter >= self.max_penality or time()-self.start_time > self.max_time:
                 self.played = False
                 self.loose()
 
@@ -88,12 +89,14 @@ class Hangman:
 
     def win(self, guess):
         # Called when the player wins
-        print(f"You'r win! {guess}: correct guess - {self.penalty_counter} penalties")
+        print(f"You'r win! {''.join(self.word_select)}: correct guess - {self.penalty_counter} penalties")
 
     def loose(self):
         # Called when the player loses
-        print(f"You'r loose ! The corrrect guess was: {self.word_select}")
+        print(f"You'r loose ! The corrrect guess was: {''.join(self.word_select)}")
 
-Hangman.update()
+    def clear(self):
+        system("cls" if name == 'nt' else "clear")
+
 hangman = Hangman(max_penality=12, max_time=10)
 hangman.update()
