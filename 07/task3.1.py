@@ -1,7 +1,6 @@
 def passcheck(func, n_verif: int, password: str) -> bool:
     try:
         print(func(password, n_verif))
-
     except TypeError as e:
         print(f"Merci de bien repsecter les inputs, une erreur c'est produite à cause de cela!: {e}")
     except Exception as e:
