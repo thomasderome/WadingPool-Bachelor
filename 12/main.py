@@ -146,3 +146,5 @@ class pygame_launch():
 #else: file = None
 #
 pygame_launch(max_penalty=12, max_time=5, file=None)
+
+# MANQUE MENU POUR CONFIG LE JEUX, RECOMMENCER LA PARTIE
