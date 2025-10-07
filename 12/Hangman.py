@@ -1,29 +1,35 @@
 from english_words import english_words_set
 from random import choice
-from time import time
 
 class Hangman:
-    def __init__(self, max_penality: int, max_time: int):
+    def __init__(self, max_penality: int, file: str = None):
         self.alphabet = list("abcdefghijklmnopqrstuvwxyz")  
         self.penalty_counter = 0    
         self.letters_find = []
         self.letter_used = []
 
-        self.word_select = list(choice(list(english_words_set)).lower())
-        self.max_penality = max_penality
-        self.max_time = max_time * 60 
+        self.max_penality = max_penality 
 
-        self.setup_word()
-        self.start_time = time()
+        self.setup_word(file=file)
 
-    def setup_word(self):
-        # Automatically reveal non-alphabetic characters (e.g., hyphens, spaces)
+    def setup_word(self, file = None):
+        if file:
+            with open(file, 'r') as f:
+                word = f.read()
+            print(word)
+            word.split("\n")
+            print(word)
+            print(choice(word))
+            print("")
+
+        else: self.word_select = list(choice(list(english_words_set)).lower())
+        
         for letter in self.word_select:
             if not letter in self.alphabet:
                 self.letters_find.append(letter)
 
     def verif_win_loose(self) -> bool:
-        if self.penalty_counter >= self.max_penality or time()-self.start_time > self.max_time:
+        if self.penalty_counter >= self.max_penality:
             return False
         else:
             verif = 0
