@@ -47,8 +47,12 @@ class pygame_launch():
 
     def write(self, loose_win: bool = False, text: str = None):
         if loose_win:
-            temp = self.font.render(text ,False ,"white" , None)
-            self.screen.blit(temp, (500, 500))
+            self.screen.fill((0,0,0))
+
+            temp_font = pygame.font.SysFont('Comic Sans MS', 50)
+            temp = temp_font.render(text ,False ,"white" , None)
+
+            self.screen.blit(temp, (300, 300))
         else:
             response=self.core_hangman.write_word_and_pena()
             self.data["word"] = self.font.render(response["text"], False, "white", None)
