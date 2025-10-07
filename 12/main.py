@@ -10,9 +10,13 @@ class pygame_launch():
         pygame.init()
         self.screen = pygame.display.set_mode((1280, 720))
         self.clock = pygame.time.Clock()
+
+        pygame.font.init()
+        self.font = pygame.font.SysFont('Comic Sans MS', 100)
+        
+        self.data = {}
+
         self.running = True
-        self.font = pygame.font.Font(size=10)
-        self.write()
         self.update()
 
     def gen_button(self):
@@ -22,7 +26,7 @@ class pygame_launch():
         x, y = 100,100
         count = 0
         for letter in alphabet:
-            self.button.append(Button(
+            button_temp = Button(
                 win=self.screen,
                 x=x,
                 y=y,
@@ -30,7 +34,9 @@ class pygame_launch():
                 height=50,
                 text=letter,
                 onClick=lambda l=letter: self.click_button(l)
-            ))
+            )
+            button_temp.letter = letter
+            self.button.append(button_temp)
 
             count += 1
             if count == 3: 
@@ -39,8 +45,17 @@ class pygame_launch():
                 count=0
             else: x += 60
 
-    def write(self):
-        self.font.render(self.core_hangman.write_word_and_pena()["text"], True, "white", "white")
+    def write(self, loose_win: bool = False, text: str = None):
+        if loose_win:
+            temp = self.font.render(text ,False ,"white" , None)
+            self.screen.blit(temp, (500, 500))
+        else:
+            response=self.core_hangman.write_word_and_pena()
+            self.data["word"] = self.font.render(response["text"], False, "white", None)
+            self.data["penalty"] = self.font.render(response["penalty"], False, "white", None)
+
+            self.screen.blit(self.data["penalty"], (1100, 50)) # Write penalty
+            self.screen.blit(self.data["word"], (500,500)) # Write a word
 
     def update(self):
         self.gen_button()
@@ -54,6 +69,8 @@ class pygame_launch():
                     quit()
 
             self.screen.fill("black")
+            self.write()
+            self.verif_win_loose()
 
             pygame_widgets.update(events=event)
             pygame.display.update()
@@ -62,25 +79,22 @@ class pygame_launch():
 
         pygame.quit()
 
-    def click_button(self, button):
-        print(button)
+    def click_button(self, letter):
+        response = self.core_hangman.get_word_and_analyse(letter.lower())
+        for button in self.button: 
+            if button.letter == letter:
+                if response: button.pressedColour = "green"
+                else: button.pressedColour = "red"
+                button.disable()
+                break
+
+        self.write()
+
+    def verif_win_loose(self):
+        response = self.core_hangman.verif_win_loose()
+        if response:
+            self.write(loose_win=True, text=f"You'r win! {''.join(self.core_hangman.word_select)}: correct guess - {self.core_hangman.penalty_counter} penalties")
+        elif response is False:
+            self.write(loose_win=True, text=f"You'r loose ! The corrrect guess was: {''.join(self.core_hangman.word_select)}")
 
 pygame_launch()
-#while running:
-#    # poll for events
-#    # pygame.QUIT event means the user clicked X to close your window
-#    for event in pygame.event.get():
-#        if event.type == pygame.QUIT:
-#            running = False
-#
-#    # fill the screen with a color to wipe away anything from last frame
-#    screen.fill("purple")
-#
-#    # RENDER YOUR GAME HERE
-#
-#    # flip() the display to put your work on screen
-#    pygame.display.flip()
-#
-#    clock.tick(60)  # limits FPS to 60
-#
-#pygame.quit()

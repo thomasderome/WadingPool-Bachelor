@@ -10,8 +10,8 @@ class Vigenere_cypher():
 
     def load_input_text(self) -> None:
         with open('text_in.txt', 'r') as f:
-           self.text = f.read()
-           f.close()
+            self.text = f.read()
+            f.close()
 
     def vigenere_cypher_encryp(self, key: str, text: str) -> str:
         alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -52,7 +52,7 @@ class Vigenere_cypher():
         n = len(alphabet)
 
         key = [start_gen_key]
-        key += [0] * length-1
+        key += [0] * (length-1)
 
         best = ()   
 
@@ -76,14 +76,17 @@ class Vigenere_cypher():
         return None
     
     def multi_thread_brute_force(self, lenght_key: str, text: str, thread_number: int = 10) -> tuple:
-        thread_cal = 26 // thread_number
+        thread_cal = 25 // thread_number
         start_position = 0
-        end_position = start_position + start_position
-        print(start_position)
-        print(end_position)
+        end_position = thread_cal
         
         for num in range(thread_number):
-            Thread(target=self.brute_force, args=(lenght_key, text, start_position)).start()
+            print(start_position)
+            print(end_position)
+            Thread(target=self.brute_force, args=(lenght_key, text, start_position-1, end_position)).start()
+            start_position+=thread_cal
+            end_position+=thread_cal
+
 
     def result_thread(self, resposne: tuple):
         print(resposne)
@@ -91,7 +94,7 @@ class Vigenere_cypher():
 test = Vigenere_cypher()
 key = input('Key: ')
 encrypt = test.vigenere_cypher_encryp(key, test.text)
-brute_force = test.multi_thread_brute_force(lenght_key=len(key), text=encrypt)
+brute_force = test.multi_thread_brute_force(lenght_key=len(key), text=encrypt, thread_number=2)
 
 with open('out.txt', 'w') as f:
     f.write(encrypt)

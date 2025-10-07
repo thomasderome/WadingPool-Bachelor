@@ -1,7 +1,6 @@
 from english_words import english_words_set
 from random import choice
-from time import time, sleep
-from os import system, name
+from time import time
 
 class Hangman:
     def __init__(self, max_penality: int, max_time: int):
@@ -15,6 +14,7 @@ class Hangman:
         self.max_time = max_time * 60 
 
         self.setup_word()
+        self.start_time = time()
 
     def setup_word(self):
         # Automatically reveal non-alphabetic characters (e.g., hyphens, spaces)
@@ -22,31 +22,16 @@ class Hangman:
             if not letter in self.alphabet:
                 self.letters_find.append(letter)
 
-    def update(self):
-        # Main game loop
-        self.played = True
-        self.write_word_and_pena()
-        self.start_time = time()
+    def verif_win_loose(self) -> bool:
+        if self.penalty_counter >= self.max_penality or time()-self.start_time > self.max_time:
+            return False
+        else:
+            verif = 0
+            for letter in self.letters_find:
+                verif += self.word_select.count(letter)
+            if verif == len(self.word_select): 
+                return True
 
-        while self.played:
-            self.get_word_and_analyse()
-            self.clear()
-            # Check for loss: too many penalties or time expired
-            if self.penalty_counter >= self.max_penality or time()-self.start_time > self.max_time:
-                self.played = False
-                self.loose()
-
-            elif self.played:
-                # Check for win: all letters found
-                verif = 0
-                for letter in self.letters_find:
-                    verif += self.word_select.count(letter)
-
-                if verif == len(self.word_select): 
-                    self.win(self.word_select)
-                    break 
-
-                self.write_word_and_pena()
     
     def write_word_and_pena(self):
         # Display the current state of the word and penalties
@@ -54,18 +39,19 @@ class Hangman:
 
         for letter_word in self.word_select:
             if letter_word in self.letters_find:
-                temp+=letter_word
+                temp+=f"{letter_word} "
             else:
                 temp+="_ "
 
-        return {"text": temp, "penalty": self.penalty_counter, "letter_used": self.letter_used}
+        return {"text": temp, "penalty": f"{self.penalty_counter}/{self.max_penality}", "letter_used": self.letter_used}
 
-    def get_word_and_analyse(self, letter_or_word):
+    def get_word_and_analyse(self, letter_or_word) -> bool | None:
         letter_select_or_word = letter_or_word
         if len(letter_select_or_word) == 1:
             # Single letter guess
             if letter_select_or_word in self.word_select and not letter_select_or_word in self.letters_find:
                 self.letters_find.append(letter_select_or_word)
+                return True
 
             else:
                 if not letter_select_or_word in self.letter_used:
@@ -85,13 +71,3 @@ class Hangman:
             else:
                 self.penalty_counter += 5
 
-    def win(self, guess):
-        # Called when the player wins
-        print(f"You'r win! {''.join(self.word_select)}: correct guess - {self.penalty_counter} penalties")
-
-    def loose(self):
-        # Called when the player loses
-        print(f"You'r loose ! The corrrect guess was: {''.join(self.word_select)}")
-
-    def clear(self):
-        system("cls" if name == 'nt' else "clear")

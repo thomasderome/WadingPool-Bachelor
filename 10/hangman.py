@@ -1,6 +1,6 @@
 from english_words import english_words_set
 from random import choice
-from time import time, sleep
+from time import time
 from os import system, name
 
 class Hangman:
