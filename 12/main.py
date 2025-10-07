@@ -1,9 +1,8 @@
 from pygame_widgets.button import Button
 from Hangman import Hangman
+from time import time
 import pygame_widgets
 import pygame
-from time import time
-from os.path import exists
 
 class pygame_launch():
     def __init__(self, max_time: int = 5, max_penalty: int = 12, file: str = None,):
@@ -37,20 +36,21 @@ class pygame_launch():
                 win=self.screen,
                 x=x,
                 y=y,
-                width=50,
-                height=50,
+                width=60,
+                height=60,
                 text=letter,
                 onClick=lambda l=letter: self.click_button(l)
             )
+
             button_temp.letter = letter
             self.button.append(button_temp)
 
             count += 1
             if count == 3: 
-                y+=60
+                y+=70
                 x=100
                 count=0
-            else: x += 60
+            else: x += 70
 
     def write(self, loose_win: bool = False, text: str = None):
         self.screen.fill((0,0,0))
@@ -104,7 +104,7 @@ class pygame_launch():
                 self.write() 
                 self.verif_win_loose()
 
-            pygame_widgets.update(events=event)
+            pygame_widgets.update(events)
             pygame.display.update()
 
             self.clock.tick(60)
@@ -132,17 +132,17 @@ class pygame_launch():
         elif self.timer["min"] == self.max_time:
             self.write(loose_win=True, text=f"You'r loose because time limit is exceed ! \nThe word was: {''.join(self.core_hangman.word_select)}")
 
-penalty_max = int(input("Enter the max of penalty: "))
-max_time = int(input("Enter the time limit for game: "))
-custom_word = input("Custom word with file (.txt separate word by enter) = 1 or word random in english dictionnary = 2: ")
-
-if custom_word == "1": 
-    file = input("Enter the path of you'f folder: ")
-    print(exists(file))
-    if not exists(file):
-        print("This file not exist") 
-        file = None
-
-else: file = None
-
-pygame_launch(max_penalty=penalty_max, max_time=max_time, file=file)
+#penalty_max = int(input("Enter the max of penalty: "))
+#max_time = int(input("Enter the time limit for game: "))
+#custom_word = input("Custom word with file (.txt separate word by enter) = 1 or word random in english dictionnary = 2: ")
+#
+#if custom_word == "1": 
+#    file = input("Enter the path of you'f folder: ")
+#    print(exists(file))
+#    if not exists(file):
+#        print("This file not exist") 
+#        file = None
+#
+#else: file = None
+#
+pygame_launch(max_penalty=12, max_time=5, file=None)

@@ -16,11 +16,9 @@ class Hangman:
         if file:
             with open(file, 'r') as f:
                 word = f.read()
-            print(word)
-            word.split("\n")
-            print(word)
-            print(choice(word))
-            print("")
+
+            word = word.split("\n")
+            self.word_select = choice(word)
 
         else: self.word_select = list(choice(list(english_words_set)).lower())
         
@@ -70,9 +68,9 @@ class Hangman:
             for letter in set(list(letter_select_or_word)):
                 verif += self.word_select.count(letter)
 
-            if verif == len(self.word_select): 
-                self.played = False
-                self.win(letter_select_or_word)
+            if verif == len(self.word_select):
+                return True 
+                #self.win(letter_select_or_word)
                 
             else:
                 self.penalty_counter += 5
