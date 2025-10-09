@@ -1,0 +1,2 @@
+lang dataset: https://huggingface.co/datasets/papluca/language-identification/tree/main
+japan dataset: https://huggingface.co/datasets/bbz662bbz/databricks-dolly-15k-ja-gozarinnemon/tree/main
