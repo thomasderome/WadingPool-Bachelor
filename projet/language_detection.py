@@ -15,15 +15,18 @@ model.fit(X=X, y=y)
 
 dataset_test = pd.read_csv("data/test_lang.csv")
 
+
+#Testing phase and result 
 result_fail = {}
 result_sucess = {} 
+
+#print(model.predict(tokenizer.transform([input('Text: ')])))
 
 for label, text in zip(dataset_test["labels"], dataset_test["text"]):
     X_test = tokenizer.transform([text])
     predict = model.predict(X_test)[0]
     if not predict == label: 
         if result_fail.get(label): 
-            print(label, predict)
             result_fail[label] += 1
             
         else: result_fail[label] = 1
@@ -34,4 +37,10 @@ for label, text in zip(dataset_test["labels"], dataset_test["text"]):
 
 print(result_sucess)
 print(result_fail)
-#joblib.dump(model, "out/language_detection.pkl")
+
+save_model = {
+    "model": model,
+    "vector": tokenizer
+}
+
+joblib.dump(save_model, "out/language_detection.pkl")
